@@ -1,0 +1,19 @@
+:root{
+    --color-primary: #888080;
+    --color-background: #f0f0f0;
+    --color-text: #000000;
+
+    --padding-default: 20px;
+    
+    --padding-small: 10px;
+    --padding-nav-panel: 5px 20px 10px 20px;
+
+
+    --radius-default: 10px;
+    --radius-large: 15px;
+
+    --font-size-default: 16px;
+    --font-size-large: 24px;
+
+    --shadow-default: 0px 5px 15px #00000030;
+}
