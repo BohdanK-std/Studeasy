@@ -17,26 +17,26 @@
 
 .subjects {
     border: 1px solid #888080;
-    border-radius: 10px;
+    border-radius: var(--radius-default);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    padding: 20px;
-    gap: 20px;
+    padding: var(--padding-default);
+    gap: var(--gap-default);
 }
 
 .subjects > button {
     background-color: #88808048;
-    border: 1px solid #888080;
-    border-radius: 10px;
-    color: #888080;
-    font-size: 16px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-default);
+    color: var(--color-primary);
+    font-size: var(--font-size-default);
     height: 200px;
 }
 
 button {
     background-color: #88808048;
-    border: 1px solid #888080;
-    border-radius: 10px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-default);
     color: #413b3b;
 }
 
@@ -48,9 +48,9 @@ button:active {
 }
 
 .subject {
-    background-color: #f0f0f0;
-    border: 1px solid #888080;
-    border-radius: 10px;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-default);
     display: flex;
     flex-direction: column;
     height: 200px;
@@ -60,15 +60,15 @@ button:active {
 
 .subject:hover {
     transform: translateY(-5px);
-    box-shadow: 0 5px 15px #00000030;
+    box-shadow: var(--shadow-default);
 }
 
 .subject header {
-    background-color: #888080;
+    background-color: var(--color-primary);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding: 10px;
+    padding: var(--padding-medium);
     overflow: hidden;
 }
 
@@ -89,7 +89,7 @@ button:active {
 }
 
 progress::-webkit-progress-bar {
-    background-color: #888080;
+    background-color: var(--color-background);
 }
 
 progress::-webkit-progress-value {
@@ -98,20 +98,20 @@ progress::-webkit-progress-value {
 
 aside > ul {
     list-style: none;
-    padding: 10px;
+    padding: var(--padding-medium);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 10px;
+    gap: var(--gap-medium);
 }
 
 .subject ul {
     list-style: none;
-    padding: 10px;
+    padding: var(--padding-medium);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 10px;
+    gap: var(--gap-medium);
 }
 
 .subject li {
@@ -129,66 +129,66 @@ aside > ul {
     width: 24px;
     height: 24px;
     border: none;
-    border-radius: 5px;
+    border-radius: var(--radius-small);
 }
 
 body > header {
-    background-color: #888080;
+    background-color: var(--color-primary);
     grid-area: header;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px;
+    padding: var(--padding-default);
 }
 
 body > header p {
     color: #f0f0f0;
-    font-size: 24px;
+    font-size: var(--font-size-large);
     font-weight: bold;
 }
 
 nav {
     display: flex;
-    gap: 10px;
+    gap: var(--gap-medium);
 }
 
 a {
     text-decoration: none;
     color: inherit;
     color:#f0f0f0;
-    font-size: 16px;
+    font-size: var(--font-size-default);
     font-weight: bold;
-    padding: 5px 20px 10px 20px;
+    padding: var(--padding-medium);
 }
 
 a:hover {
     background-color: #5f595987;
-    border-radius: 20px;
+    border-radius: var(--radius-large);
 }
 
 main {
     grid-area: main;
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    border: 1px solid #888080;
-    border-radius: 10px;
-    margin: 20px;
-    padding: 20px;
+    gap: var(--gap-medium);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-default);
+    margin: var(--margin-default);
+    padding: var(--padding-default);
 }
 
 fieldset {
-   border-radius: 10px; 
+   border-radius: var(--radius-default);
    display: flex;
    flex-direction: column;
-   padding: 20px;
-   gap: 10px;
+   padding: var(--padding-default);
+   gap: var(--gap-medium);
 }
 
 .form-group{
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: var(--gap-small);
 }
 
 .form-group > input {
@@ -254,7 +254,7 @@ fieldset > button {
 aside {
     border: 1px solid #888080;
     border-radius: 0px 10px 10px 0px;
-    margin: 20px 0px 20px 0px;
+    margin: var(--margin-aside);
     padding: 20px;
     grid-area: sidebar;
 }
@@ -262,11 +262,11 @@ aside {
 footer {
     grid-area: footer;
     max-height: 50px;
-    padding: 10px;
+    padding: var(--padding-medium);
 }
 
 .about {
-    padding-left: 20px;
+    padding-left: var(--padding-default);
 }
 
 .table-container {

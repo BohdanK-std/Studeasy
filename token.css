@@ -4,13 +4,23 @@
     --color-text: #000000;
 
     --padding-default: 20px;
-    
-    --padding-small: 10px;
+    --padding-medium: 10px;
+    --padding-small: 5px;
     --padding-nav-panel: 5px 20px 10px 20px;
+    --padding-input-file: 0px 15px 0px 15px;
 
+    --margin-default: 20px;
+    --margin-aside: 20px 0px 20px 0px;
+
+    --gap-default: 20px;
+    --gap-medium: 10px;
+    --gap-small: 5px;
 
     --radius-default: 10px;
-    --radius-large: 15px;
+    --radius-large: 20px;
+    --radius-medium: 15px;
+    --radius-small: 5px;
+    --radius-aside: 0px 10px 10px 0px;
 
     --font-size-default: 16px;
     --font-size-large: 24px;
