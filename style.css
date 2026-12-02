@@ -76,7 +76,7 @@ button:active {
 
 .subject header {
     background-color: var(--color-header);
-    color: var(--color-text);
+    color: var(--color-text-muted);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -85,6 +85,7 @@ button:active {
 }
 
 .subject header h3 {
+    color: var(--color-text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -175,7 +176,13 @@ a {
 }
 
 a:hover {
-    background-color: var(--color-primary);
+    background-color: var(--color-accent);
+    color: var(--color-accent-light);
+    border-radius: var(--radius-large);
+}
+
+a[aria-current="page"] {
+    background-color: var(--color-button-active);
     color: var(--color-accent-light);
     border-radius: var(--radius-large);
 }
