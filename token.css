@@ -6,7 +6,7 @@
     --color-primary-500: hsl(0, 0%, 64%);
     --color-primary-600: hsl(0, 0%, 52%);
     --color-primary-700: hsl(0, 0%, 40%);
-    --color-primary-800: hsl(0, 0%, 30%);
+    --color-primary-800: hsl(0, 0%, 35%);
     --color-primary-900: hsl(0, 0%, 20%);
     --color-primary-1000: hsl(0, 0%, 10%);
 
@@ -14,18 +14,22 @@
     --color-accent-hover: hsl(208, 36%, 40%);
     --color-accent-light: hsl(208, 39%, 94%);
 
-    --color-background: var(--color-primary-200);
+    --color-background: var(--color-primary-100);
     --color-card-background: var(--color-primary-100);
+    --color-progress-background: var(--color-primary-200);
     --color-header: var(--color-primary-300);
     --color-border: var(--color-primary-400);
     --color-primary: var(--color-primary-600);
 
     --color-text: var(--color-primary-1000);
-    --color-text-muted: var(--color-primary-600);
+    --color-text-muted: var(--color-primary-700);
     
     --color-button: var(--color-primary-200);
     --color-button-hover: var(--color-primary-300);
     --color-button-active: var(--color-primary-400);
+
+    --color-nav-hover: var(--color-primary-400);
+    --color-nav-active: var(--color-primary-800);
 
     --color-error: hsl(0, 100%, 50%);
 
@@ -51,5 +55,5 @@
     --font-size-default: 16px;
     --font-size-large: 24px;
 
-    --shadow-default: 0px 5px 15px #00000030;
+    --shadow-default: 0px 5px 15px hsla(0, 0%, 0%, 0.188);
 }

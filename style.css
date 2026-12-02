@@ -102,7 +102,7 @@ button:active {
 }
 
 progress::-webkit-progress-bar {
-    background-color: var(--color-background);
+    background-color: var(--color-progress-background);
 }
 
 progress::-webkit-progress-value {
@@ -166,25 +166,21 @@ nav {
 
 a {
     text-decoration: none;
-    border-radius: var(--radius-large);
+    border-radius: var(--radius-default);
     color: inherit;
     color: var(--color-text);
     font-size: var(--font-size-default);
     font-weight: bold;
-    padding: var(--padding-medium) var(--padding-default);
-    transition: 0.2s ease;
+    padding: var(--padding-small) var(--padding-medium);
 }
 
 a:hover {
-    background-color: var(--color-accent);
-    color: var(--color-accent-light);
-    border-radius: var(--radius-large);
+    background-color: var(--color-nav-hover);
 }
 
 a[aria-current="page"] {
-    background-color: var(--color-button-active);
+    background-color: var(--color-nav-active);
     color: var(--color-accent-light);
-    border-radius: var(--radius-large);
 }
 
 main {
