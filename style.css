@@ -25,25 +25,28 @@
 }
 
 .subjects > button {
+    background-color: var(--color-header);
     font-size: var(--font-size-default);
     transition: transform 0.2s ease;
     height: 200px;
 }
 
 .subjects > button:hover {
+    background-color: var(--color-primary);
     transform: translateY(-5px);
     box-shadow: var(--shadow-default);
 }
 
 button {
-    background-color: var(--color-button);
+    background-color: var(--color-accent);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-default);
-    color: var(--color-text-muted);
+    color: var(--color-accent-light);
+    transition: 0.2s ease;
 }
 
 button:hover {
-    background-color: var(--color-button-hover);
+    background-color: var(--color-accent-hover);
 }
 button:active {
     background-color: var(--color-button-active);
@@ -159,15 +162,18 @@ nav {
 
 a {
     text-decoration: none;
+    border-radius: var(--radius-large);
     color: inherit;
     color: var(--color-text);
     font-size: var(--font-size-default);
     font-weight: bold;
     padding: var(--padding-medium) var(--padding-default);
+    transition: 0.2s ease;
 }
 
 a:hover {
-    background-color: var(--color-button-hover);
+    background-color: var(--color-primary);
+    color: var(--color-accent-light);
     border-radius: var(--radius-large);
 }
 
@@ -175,6 +181,7 @@ main {
     grid-area: main;
     display: flex;
     flex-direction: column;
+    color: var(--color-text);
     gap: var(--gap-medium);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-default);
@@ -184,6 +191,8 @@ main {
 
 fieldset {
    border-radius: var(--radius-default);
+   border: 1px solid var(--color-border);
+   color: var(--color-text);
    display: flex;
    flex-direction: column;
    padding: var(--padding-default);
@@ -198,7 +207,7 @@ fieldset {
 
 .form-group > input {
     border-radius: var(--radius-medium);
-    border: 1;
+    border: 1px;
     height: 30px;
     max-width: 50%;
     padding-left: var(--padding-medium);
@@ -211,16 +220,17 @@ input[type="file"] {
 }
 
 input[type="file"]::file-selector-button {
-    background-color: var(--color-button);
-    color: var(--color-text-muted);
+    background-color: var(--color-accent);
+    color: var(--color-accent-light);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-medium);
     height: 30px;
-    padding: 0 15px 0 15px;
+    padding: var(--padding-input-file);
+    transition: 0.2s ease;
 }
 
 input[type="file"]::file-selector-button:hover {
-    background-color: var(--color-button-hover);
+    background-color: var(--color-accent-hover);
 }
 
 input[type="file"]::file-selector-button:active {
@@ -236,6 +246,7 @@ input[type="file"]::file-selector-button:active {
     outline: none;
     box-shadow: none;
     appearance: none;
+    transition: 0.2s ease;
 }
 
 .form-group > input:invalid{
@@ -243,7 +254,7 @@ input[type="file"]::file-selector-button:active {
 }
 
 input:not([type="file"]):hover {
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-primary);
 }
 
 input:not([type="file"]):focus {
@@ -257,7 +268,7 @@ fieldset > button {
 }
 
 aside {
-    border: 1px solid var(--color-primary);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-aside);
     margin: var(--margin-aside);
     padding: var(--padding-default);
@@ -276,7 +287,7 @@ footer {
 
 .table-container {
     border-radius: var(--radius-default);
-    border: 1px solid var(--color-primary);
+    border: 1px solid var(--color-border);
     max-width: 50%;
     overflow: hidden;
 }
@@ -288,13 +299,13 @@ table {
 }
 
 th {
-    background-color: var(--color-surface-secondary);
+    background-color: var(--color-header);
     padding: var(--padding-small);
 }
 
 th, td {
-    border-bottom: 1px solid var(--color-primary);
-    border-right: 1px solid var(--color-primary);
+    border-bottom: 1px solid var(--color-border);
+    border-right: 1px solid var(--color-border);
     padding: var(--padding-small);
 }
 
