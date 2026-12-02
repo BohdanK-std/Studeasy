@@ -17,15 +17,15 @@
     --color-text-muted: var(--color-primary-600);
     --color-text: var(--color-primary-1000);
     --color-primary: var(--color-primary-600);
-    --color-button: var(--color-primary-100);
-    --color-button-hover: var(--color-primary-200);
+    --color-button: var(--color-primary-200);
+    --color-button-hover: var(--color-primary-300);
     --color-button-active: var(--color-primary-400);
-
-    --color-error: #ff0000;
 
     --color-accent: #527CA5;
     --color-accent-hover: #416789;
     --color-accent-light: #E8EFF5;
+
+    --color-error: #ff0000;
 
     --padding-default: 20px;
     --padding-medium: 10px;
