@@ -1,17 +1,21 @@
 :root{
-    --color-primary-100: #F5F5F5;
-    --color-primary-200: #E5E5E5;
-    --color-primary-300: #D0D0D0;
-    --color-primary-400: #B5B5B5;
-    --color-primary-500: #969696;
-    --color-primary-600: #777777;
-    --color-primary-700: #5B5B5B;
-    --color-primary-800: #414141;
-    --color-primary-900: #2C2C2C;
-    --color-primary-1000: #191919;
+    --color-primary-100: hsl(0, 0%, 97%);
+    --color-primary-200: hsl(0, 0%, 92%);
+    --color-primary-300: hsl(0, 0%, 85%);
+    --color-primary-400: hsl(0, 0%, 75%);
+    --color-primary-500: hsl(0, 0%, 64%);
+    --color-primary-600: hsl(0, 0%, 52%);
+    --color-primary-700: hsl(0, 0%, 40%);
+    --color-primary-800: hsl(0, 0%, 30%);
+    --color-primary-900: hsl(0, 0%, 20%);
+    --color-primary-1000: hsl(0, 0%, 10%);
 
-    --color-background: var(--color-primary-100);
-    --color-card-background: #FFFFFF;
+    --color-accent: hsl(210, 34%, 48%);
+    --color-accent-hover: hsl(208, 36%, 40%);
+    --color-accent-light: hsl(208, 39%, 94%);
+
+    --color-background: var(--color-primary-200);
+    --color-card-background: var(--color-primary-100);
     --color-header: var(--color-primary-300);
     --color-border: var(--color-primary-400);
     --color-primary: var(--color-primary-600);
@@ -23,11 +27,7 @@
     --color-button-hover: var(--color-primary-300);
     --color-button-active: var(--color-primary-400);
 
-    --color-accent: #527CA5;
-    --color-accent-hover: #416789;
-    --color-accent-light: #E8EFF5;
-
-    --color-error: #ff0000;
+    --color-error: hsl(0, 100%, 50%);
 
     --padding-default: 20px;
     --padding-medium: 10px;
