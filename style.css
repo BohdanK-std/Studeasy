@@ -59,7 +59,7 @@ main {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-default);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
     padding: var(--padding-default);
     gap: var(--gap-default);
 }
@@ -88,6 +88,7 @@ button {
     border-radius: var(--radius-default);
     color: var(--color-accent-light);
     transition: 0.2s ease;
+    cursor: pointer;
 }
 
 button:hover {
@@ -174,6 +175,7 @@ aside > ul {
 }
 
 .subject label {
+    cursor: pointer;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -182,6 +184,7 @@ aside > ul {
 .subject input[type="checkbox"] {
     width: 24px;
     height: 24px;
+    cursor: pointer;
 }
 
 body > header {
@@ -199,12 +202,53 @@ body > header p {
     font-weight: bold;
 }
 
-nav {
+body > header nav {
     display: flex;
     gap: var(--gap-medium);
 }
 
+details[open] summary{
+    background: var(--color-button-active); 
+}
+
+details nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-medium);
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 250px;
+    background-color: var(--color-background);
+    padding: var(--padding-small);
+    z-index: 1;
+    transform: translateX(100%);
+    transition: transform 0.2s ease;
+}
+
+details[open] nav{
+    transform: translateX(0); 
+}
+
+details::details-content {
+    
+    transition: opacity 0.2s ease, content-visibility 0.2s allow-discrete;
+}
+
+summary{
+    cursor: pointer;
+    padding: var(--padding-small) var(--padding-medium);
+    background-color: var(--color-nav-active);
+    border-radius: var(--radius-default);
+    list-style: none;
+    color: var(--color-accent-light);
+    position: relative;
+    z-index: 2;
+}
+
 a {
+    cursor: pointer;
     text-decoration: none;
     border-radius: var(--radius-default);
     color: inherit;
@@ -261,6 +305,7 @@ input[type="file"]::file-selector-button {
     height: 30px;
     padding: var(--padding-input-file);
     transition: 0.2s ease;
+    cursor: pointer;
 }
 
 input[type="file"]::file-selector-button:hover {
