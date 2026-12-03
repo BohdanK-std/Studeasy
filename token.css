@@ -56,4 +56,6 @@
     --font-size-large: 24px;
 
     --shadow-default: 0px 5px 15px hsla(0, 0%, 0%, 0.188);
+
+    --width-nav: 200px;
 }
