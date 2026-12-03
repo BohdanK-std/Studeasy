@@ -206,6 +206,7 @@ body > header nav {
 details[open] summary{
     background: var(--color-button-active);
     transform: translateX(calc(var(--width-nav) * -1)); 
+    width: 2rem;
 }
 
 details nav {
@@ -231,6 +232,14 @@ details[open] nav{
 details::details-content {
     
     transition: opacity 0.2s ease, content-visibility 0.2s allow-discrete;
+}
+
+summary::after {
+    content: "☰";
+}
+
+details[open] summary::after {
+    content: "❯";
 }
 
 summary{
