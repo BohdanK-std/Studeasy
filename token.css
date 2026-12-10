@@ -52,10 +52,9 @@
     --radius-small: 5px;
     --radius-aside: 0px 10px 10px 0px;
 
-    --font-size-default: 16px;
-    --font-size-large: 24px;
-
     --shadow-default: 0px 5px 15px hsla(0, 0%, 0%, 0.188);
 
     --width-nav: 200px;
+
+    --height-subject: 12.5rem;
 }

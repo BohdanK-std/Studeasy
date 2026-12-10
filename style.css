@@ -12,7 +12,7 @@
         "main"
         "sidebar"
         "footer";
-    grid-template-rows: 50px 1fr;
+    grid-template-rows: auto 1fr auto;
 }
 
 main {
@@ -24,38 +24,15 @@ main {
     margin: var(--margin-default);
 }
 
-@media (min-width: 768px) {
-    .container {
-        grid-template-areas:
-            "header header"
-            "sidebar main"
-            "footer footer";
-        grid-template-columns: 10vw 1fr;
-        grid-template-rows: 3vw 1fr 3vw;
-    }
-
-    main {
-        grid-area: main;
-        display: flex;
-        flex-direction: column;
-        color: var(--color-text);
-        gap: var(--gap-medium);
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-default);
-        margin: var(--margin-default);
-        padding: var(--padding-default);
-    }
-}
-
 a {
-    font-size: clamp(12.5rem, 1055vw, 13rem);
+    font-size: clamp(12.5rem, 5vw, 13rem);
 }
 
 .subjects {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-default);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     padding: var(--padding-default);
     gap: var(--gap-default);
 }
@@ -65,7 +42,7 @@ a {
     color: var(--color-text-muted);
     font-size: var(--font-size-default);
     transition: transform 0.2s ease;
-    height: 200px;
+    height: var(--height-subject);
 }
 
 .subjects > button:hover {
@@ -100,7 +77,7 @@ button:active {
     border-radius: var(--radius-default);
     display: flex;
     flex-direction: column;
-    height: 200px;
+    height: var(--height-subject);
     overflow: hidden;
     transition: transform 0.2s ease;
 }
@@ -364,7 +341,6 @@ aside {
 
 footer {
     grid-area: footer;
-    max-height: 50px;
     padding: var(--padding-medium);
 }
 
@@ -402,4 +378,57 @@ th:last-child, td:last-child {
 
 tbody tr:last-child td {
     border-bottom: none;
+}
+
+@media (min-width: 768px) {
+    
+}
+
+@media (min-width: 1280px){
+    .container {
+        grid-template-areas:
+            "header header"
+            "sidebar main"
+            "footer footer";
+        grid-template-columns: minmax(5rem, 10rem) 1fr;
+        grid-template-rows: 3vw 1fr 3vw;
+    }
+
+    main {
+        grid-area: main;
+        display: flex;
+        flex-direction: column;
+        color: var(--color-text);
+        gap: var(--gap-medium);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-default);
+        margin: var(--margin-default);
+        padding: var(--padding-default);
+    }
+    
+    body > header summary {
+        display: none;
+    }
+
+    body > header details {
+        display: contents;
+    }
+
+    body > header details::details-content {
+        display: contents;
+        content-visibility: visible;
+    }
+
+    body > header nav {
+        display: flex;
+        flex-direction: row;
+        position: static;
+        width: auto;
+        height: auto;
+        background: none;
+        padding: 0;
+        transform: none;
+        transition: none;
+        z-index: auto;
+    }
 }
