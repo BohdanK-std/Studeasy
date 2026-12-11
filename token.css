@@ -33,28 +33,40 @@
 
     --color-error: hsl(0, 100%, 50%);
 
-    --padding-default: 20px;
-    --padding-medium: 10px;
-    --padding-small: 5px;
-    --padding-nav-panel: 5px 20px 10px 20px;
-    --padding-input-file: 0px 15px 0px 15px;
+    --padding-large: clamp(0.75rem, 0.50rem + 1vw, 1.5rem);
+    --padding-medium: calc(var(--padding-large) * 0.75);
+    --padding-default: calc(var(--padding-large) * 0.5);
+    --padding-small: calc(var(--padding-large) * 0.25);
+    --padding-nav-panel: var(--padding-small) var(--padding-large) var(--padding-default) var(--padding-large);
+    --padding-input-file: 0px var(--padding-medium) 0px var(--padding-medium);
 
-    --margin-default: 20px;
-    --margin-aside: 20px 0px 20px 0px;
+    --margin-default: clamp(0.75rem, 0.50rem + 1vw, 1.5rem);
+    --margin-aside: var(--margin-default) 0px var(--margin-default) 0px;
 
-    --gap-default: 20px;
-    --gap-medium: 10px;
-    --gap-small: 5px;
+    --gap-large: clamp(0.75rem, 0.50rem + 1vw, 1.5rem);
+    --gap-default: calc(var(--gap-large) * 0.5);
+    --gap-small: calc(var(--gap-large) * 0.25);
 
-    --radius-default: 10px;
-    --radius-large: 20px;
-    --radius-medium: 15px;
-    --radius-small: 5px;
-    --radius-aside: 0px 10px 10px 0px;
+    --radius-large: clamp(0.75rem, 0.50rem + 1vw, 1.5rem);
+    --radius-medium: calc(var(--radius-large) * 0.75);
+    --radius-default: calc(var(--radius-large) * 0.5);
+    --radius-small: calc(var(--radius-large) * 0.25);
+    --radius-aside: 0px var(--radius-default) var(--radius-default) 0px;
 
     --shadow-default: 0px 5px 15px hsla(0, 0%, 0%, 0.188);
 
-    --width-nav: 200px;
+    --width-nav: clamp(7.5rem, 5rem + 10vw, 15rem);
+    --width-form-button: clamp(5rem, 7rem, 9rem);
 
-    --height-subject: 12.5rem;
+    --height-subject: clamp(7.5rem, 15rem, 12.5rem);
+    --height-input: clamp(1.25rem, 1.75rem, 2.25rem);
+
+    --checkbox-size: clamp(1rem, 1.5rem, 1.5rem);
+    --summary-size: clamp(2rem, 2.5rem, 3rem);
+
+    --font-size-super-large: calc(var(--font-size-large) * 1.25);
+    --font-size-large: clamp(1rem, 1.5rem, 2rem);
+    --font-size-medium: calc(var(--font-size-large) * 0.75);
+    --font-size-default: calc(var(--font-size-large) * 0.5);
+    --font-size-small: calc(var(--font-size-large) * 0.25);
 }

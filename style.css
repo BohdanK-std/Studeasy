@@ -20,12 +20,16 @@ main {
     display: flex;
     flex-direction: column;
     color: var(--color-text);
-    gap: var(--gap-medium);
+    gap: var(--gap-default);
     margin: var(--margin-default);
 }
 
-a {
-    font-size: clamp(12.5rem, 5vw, 13rem);
+h1 {
+    font-size: var(--font-size-large);
+}
+
+h2 {
+    font-size: var(--font-size-medium)
 }
 
 .subjects {
@@ -33,8 +37,8 @@ a {
     border-radius: var(--radius-default);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    padding: var(--padding-default);
-    gap: var(--gap-default);
+    padding: var(--padding-large);
+    gap: var(--gap-large);
 }
 
 .subjects > button {
@@ -94,12 +98,13 @@ button:active {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding: var(--padding-medium);
+    padding: var(--padding-default);
     overflow: hidden;
 }
 
 .subject header h3 {
     color: var(--color-text);
+    font-size: var(--font-size-large);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -125,21 +130,21 @@ progress::-webkit-progress-value {
 
 aside > ul {
     list-style: none;
-    padding: var(--padding-medium);
+    padding: var(--padding-default);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: var(--gap-medium);
+    gap: var(--gap-default);
     color: var(--color-text);
 }
 
 .subject ul {
     list-style: none;
-    padding: var(--padding-medium);
+    padding: var(--padding-default);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: var(--gap-medium);
+    gap: var(--gap-default);
 }
 
 .subject li {
@@ -155,8 +160,8 @@ aside > ul {
 }
 
 .subject input[type="checkbox"] {
-    width: 24px;
-    height: 24px;
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
     cursor: pointer;
 }
 
@@ -177,26 +182,25 @@ body > header p {
 
 body > header nav {
     display: flex;
-    gap: var(--gap-medium);
+    gap: var(--gap-default);
 }
 
 details[open] summary{
     background: var(--color-button-active);
-    transform: translateX(calc(var(--width-nav) * -1)); 
-    width: 2rem;
+    transform: translateX(calc(var(--width-nav) * -1));
 }
 
 details nav {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-default);
+    gap: var(--gap-large);
     position: fixed;
     top: 0;
     right: 0;
     height: 100vh;
     width: var(--width-nav);
     background-color: var(--color-background);
-    padding: var(--padding-medium);
+    padding: var(--padding-default);
     z-index: 1;
     transform: translateX(100%);
     transition: transform 0.2s ease;
@@ -220,8 +224,12 @@ details[open] summary::after {
 }
 
 summary{
+    display: grid;
+    place-items: center;
     cursor: pointer;
-    padding: var(--padding-small) var(--padding-medium);
+    width: var(--summary-size);
+    height: var(--summary-size);
+    padding: 0;
     background-color: var(--color-nav-active);
     border-radius: var(--radius-default);
     list-style: none;
@@ -240,7 +248,7 @@ a {
     color: var(--color-text);
     font-size: var(--font-size-default);
     font-weight: bold;
-    padding: var(--padding-small) var(--padding-medium);
+    padding: var(--padding-small) var(--padding-default);
 }
 
 a:hover {
@@ -258,8 +266,8 @@ fieldset {
    color: var(--color-text);
    display: flex;
    flex-direction: column;
-   padding: var(--padding-default);
-   gap: var(--gap-medium);
+   padding: var(--padding-large);
+   gap: var(--gap-default);
 }
 
 .form-group{
@@ -271,9 +279,9 @@ fieldset {
 .form-group > input {
     border-radius: var(--radius-medium);
     border: 1px;
-    height: 30px;
+    height: var(--height-input);
     max-width: 50%;
-    padding-left: var(--padding-medium);
+    padding-left: var(--padding-default);
     outline-style: none;
     box-shadow: none;
 }
@@ -286,8 +294,8 @@ input[type="file"]::file-selector-button {
     background-color: var(--color-button);
     color: var(--color-text-muted);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-medium);
-    height: 30px;
+    border-radius: var(--radius-large);
+    height: var(--height-input);
     padding: var(--padding-input-file);
     transition: 0.2s ease;
     cursor: pointer;
@@ -303,8 +311,8 @@ input[type="file"]::file-selector-button:active {
 
 .form-group > input:not([type="file"]) {
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-medium);
-    padding: var(--padding-medium);
+    border-radius: var(--radius-large);
+    padding: var(--padding-default);
     background-color: var(--color-background);
 
     outline: none;
@@ -326,8 +334,8 @@ input:not([type="file"]):focus {
 }
 
 fieldset > button {
-    border-radius: var(--radius-medium);
-    height: 30px;
+    border-radius: var(--radius-large);
+    height: var(--height-input);
     max-width: 120px;
 }
 
@@ -335,17 +343,17 @@ aside {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-aside);
     margin: var(--margin-aside);
-    padding: var(--padding-default);
+    padding: var(--padding-large);
     grid-area: sidebar;
 }
 
 footer {
     grid-area: footer;
-    padding: var(--padding-medium);
+    padding: var(--padding-default);
 }
 
 .about {
-    padding-left: var(--padding-default);
+    padding-left: var(--padding-large);
 }
 
 .table-container {
@@ -399,11 +407,11 @@ tbody tr:last-child td {
         display: flex;
         flex-direction: column;
         color: var(--color-text);
-        gap: var(--gap-medium);
+        gap: var(--gap-default);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-default);
         margin: var(--margin-default);
-        padding: var(--padding-default);
+        padding: var(--padding-large);
     }
     
     body > header summary {
