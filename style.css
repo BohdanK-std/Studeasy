@@ -25,11 +25,19 @@ main {
 }
 
 h1 {
-    font-size: var(--font-size-large);
+    font-size: var(--font-size-super-large);
 }
 
 h2 {
-    font-size: var(--font-size-medium)
+    font-size: var(--font-size-large)
+}
+
+h1, h2, h3 {
+    line-height: 1.25;
+}
+
+p {
+    font-size: var(--font-size-small);
 }
 
 .subjects {
@@ -46,7 +54,7 @@ h2 {
     color: var(--color-text-muted);
     font-size: var(--font-size-default);
     transition: transform 0.2s ease;
-    height: var(--height-subject);
+    min-height: var(--height-subject);
 }
 
 .subjects > button:hover {
@@ -81,13 +89,12 @@ button:active {
     border-radius: var(--radius-default);
     display: flex;
     flex-direction: column;
-    height: var(--height-subject);
+    min-height: var(--height-subject);
     overflow: hidden;
     transition: transform 0.2s ease;
 }
 
 .subject:hover {
-    background-color: var(--color-card-hover);
     transform: translateY(-5px);
     box-shadow: var(--shadow-default);
 }
@@ -129,6 +136,7 @@ progress::-webkit-progress-value {
 }
 
 aside > ul {
+    font-size: var(--font-size-medium);
     list-style: none;
     padding: var(--padding-default);
     display: flex;
@@ -139,6 +147,7 @@ aside > ul {
 }
 
 .subject ul {
+    font-size: var(--font-size-small);
     list-style: none;
     padding: var(--padding-default);
     display: flex;
@@ -165,6 +174,10 @@ aside > ul {
     cursor: pointer;
 }
 
+body {
+    line-height: var(--line-height-default);
+}
+
 body > header {
     background-color: var(--color-header);
     grid-area: header;
@@ -176,7 +189,7 @@ body > header {
 
 body > header p {
     color: var(--color-text);
-    font-size: var(--font-size-large);
+    font-size: var(--font-size-super-large);
     font-weight: bold;
 }
 
@@ -256,7 +269,7 @@ a:hover {
 }
 
 a[aria-current="page"] {
-    background-color: var(--color-nav-active);
+    background-color: var(--color-button-active);
     color: var(--color-accent-light);
 }
 
@@ -280,7 +293,7 @@ fieldset {
     border-radius: var(--radius-medium);
     border: 1px;
     height: var(--height-input);
-    max-width: 50%;
+    width: 100%;
     padding-left: var(--padding-default);
     outline-style: none;
     box-shadow: none;
@@ -297,7 +310,7 @@ input[type="file"]::file-selector-button {
     border-radius: var(--radius-large);
     height: var(--height-input);
     padding: var(--padding-input-file);
-    transition: 0.2s ease;
+    transition: background-color 0.2s ease;
     cursor: pointer;
 }
 
@@ -318,7 +331,7 @@ input[type="file"]::file-selector-button:active {
     outline: none;
     box-shadow: none;
     appearance: none;
-    transition: 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .form-group > input:invalid{
@@ -337,6 +350,7 @@ fieldset > button {
     border-radius: var(--radius-large);
     height: var(--height-input);
     max-width: 120px;
+    transition: background-color 0.2s ease;
 }
 
 aside {
@@ -356,6 +370,10 @@ footer {
     padding-left: var(--padding-large);
 }
 
+.about p, main > p {
+    max-width: 65ch;
+}
+
 .table-container {
     border-radius: var(--radius-default);
     border: 1px solid var(--color-border);
@@ -364,6 +382,7 @@ footer {
 }
 
 table {
+    font-size: var(--font-size-small);
     border-collapse: separate;
     border-spacing: 0;
     width: 100%;
@@ -389,7 +408,9 @@ tbody tr:last-child td {
 }
 
 @media (min-width: 768px) {
-    
+    .form-group > input {
+        width: 70%;
+    }
 }
 
 @media (min-width: 1280px){
@@ -399,7 +420,7 @@ tbody tr:last-child td {
             "sidebar main"
             "footer footer";
         grid-template-columns: minmax(5rem, 10rem) 1fr;
-        grid-template-rows: 3vw 1fr 3vw;
+        grid-template-rows: auto 1fr auto;
     }
 
     main {
@@ -438,5 +459,9 @@ tbody tr:last-child td {
         transform: none;
         transition: none;
         z-index: auto;
+    }
+
+    .form-group > input {
+        width: 40%;
     }
 }
