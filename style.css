@@ -426,13 +426,17 @@ tbody tr:last-child td {
 .table-container {
     border-radius: var(--radius-default);
     border: 1px solid var(--color-border);
-    max-width: 50%;
+    max-width: 100%;
     overflow: hidden;
 }
 
 /* ============================== MEDIA ============================== */
 
 @media (min-width: 768px) {
+    .table-container {
+        max-width: 70%;
+    }
+
     .form-group > input {
         width: 70%;
     }
@@ -474,10 +478,7 @@ tbody tr:last-child td {
     }
 
     /* ============================== CLASSES ============================== */
-    .form-group > input {
-        width: 40%;
-    }
-
+    
     .container {
         grid-template-areas:
             "header header"
@@ -485,5 +486,13 @@ tbody tr:last-child td {
             "footer footer";
         grid-template-columns: minmax(5rem, 10rem) 1fr;
         grid-template-rows: auto 1fr auto;
+    }
+
+    .form-group > input {
+        width: 40%;
+    }
+    
+    .table-container {
+        max-width: 40%;
     }
 }
