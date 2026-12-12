@@ -5,8 +5,47 @@
     font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
 }
 
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: var(--line-height-default);
+}
+
+body > header {
+    background-color: var(--color-header);
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--padding-default);
+}
+
+body > header p {
+    color: var(--color-text);
+    font-size: var(--font-size-super-large);
+    font-weight: bold;
+}
+
+body > header nav {
+    display: flex;
+    gap: var(--gap-default);
+}
+
+h1 {
+    font-size: var(--font-size-super-large);
+}
+
+h2 {
+    font-size: var(--font-size-large);
+}
+
+h1, h2, h3 {
+    line-height: var(--line-height-heading);
+}
+
 .container {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 
         "header"
         "main"
@@ -24,20 +63,20 @@ main {
     margin: var(--margin-default);
 }
 
-h1 {
-    font-size: var(--font-size-super-large);
-}
-
-h2 {
-    font-size: var(--font-size-large)
-}
-
-h1, h2, h3 {
-    line-height: 1.25;
-}
-
 p {
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-default);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.logo img {
+    height: var(--summary-size);
+    width: auto;
+    display: block;
 }
 
 .subjects {
@@ -100,7 +139,7 @@ button:active {
 }
 
 .subject header {
-    background-color: var(--color-header);
+    background-color: var(--color-card-header);
     color: var(--color-text-muted);
     display: flex;
     flex-direction: column;
@@ -111,7 +150,7 @@ button:active {
 
 .subject header h3 {
     color: var(--color-text);
-    font-size: var(--font-size-large);
+    font-size: var(--font-size-medium);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -147,7 +186,7 @@ aside > ul {
 }
 
 .subject ul {
-    font-size: var(--font-size-small);
+    font-size: var(--font-size-default);
     list-style: none;
     padding: var(--padding-default);
     display: flex;
@@ -172,30 +211,6 @@ aside > ul {
     width: var(--checkbox-size);
     height: var(--checkbox-size);
     cursor: pointer;
-}
-
-body {
-    line-height: var(--line-height-default);
-}
-
-body > header {
-    background-color: var(--color-header);
-    grid-area: header;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: var(--padding-default);
-}
-
-body > header p {
-    color: var(--color-text);
-    font-size: var(--font-size-super-large);
-    font-weight: bold;
-}
-
-body > header nav {
-    display: flex;
-    gap: var(--gap-default);
 }
 
 details[open] summary{
@@ -253,22 +268,21 @@ summary{
     transition: transform 0.2s ease;
 }
 
-a {
+nav > a {
     cursor: pointer;
     text-decoration: none;
     border-radius: var(--radius-default);
-    color: inherit;
     color: var(--color-text);
     font-size: var(--font-size-default);
     font-weight: bold;
     padding: var(--padding-small) var(--padding-default);
 }
 
-a:hover {
+nav > a:hover {
     background-color: var(--color-nav-hover);
 }
 
-a[aria-current="page"] {
+nav > a[aria-current="page"] {
     background-color: var(--color-button-active);
     color: var(--color-accent-light);
 }
@@ -291,7 +305,6 @@ fieldset {
 
 .form-group > input {
     border-radius: var(--radius-medium);
-    border: 1px;
     height: var(--height-input);
     width: 100%;
     padding-left: var(--padding-default);
@@ -349,7 +362,7 @@ input:not([type="file"]):focus {
 fieldset > button {
     border-radius: var(--radius-large);
     height: var(--height-input);
-    max-width: 120px;
+    max-width: var(--width-form-button);
     transition: background-color 0.2s ease;
 }
 
@@ -425,10 +438,6 @@ tbody tr:last-child td {
 
     main {
         grid-area: main;
-        display: flex;
-        flex-direction: column;
-        color: var(--color-text);
-        gap: var(--gap-default);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-default);
         margin: var(--margin-default);

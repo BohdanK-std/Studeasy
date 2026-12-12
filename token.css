@@ -57,7 +57,6 @@
 
     --width-nav: clamp(7.5rem, 5rem + 10vw, 15rem);
     --width-form-button: clamp(5rem, 7rem, 9rem);
-    --width-form-input: clamp(16rem, 40rem - 30vw, 100%);
 
     --height-subject: 10.5rem;
     --height-input: clamp(1.75rem, 1.63rem + 0.51vw, 2.25rem);
@@ -66,10 +65,10 @@
     --summary-size: clamp(2.5rem, 2.38rem + 0.51vw, 3rem);
 
     --font-size-super-large: calc(var(--font-size-large) * 1.25);
-    --font-size-large: clamp(1rem, 0.88rem + 0.51vw, 1.5rem);
-    --font-size-medium: calc(var(--font-size-large) * 0.9);
-    --font-size-default: calc(var(--font-size-large) * 0.8);
-    --font-size-small: calc(var(--font-size-large) * 0.7);
+    --font-size-large: clamp(1.25rem, 0.88rem + 0.51vw, 1.5rem);
+    --font-size-medium: calc(var(--font-size-large) * 0.8);
+    --font-size-default: calc(var(--font-size-large) * 0.7);
+    --font-size-small: calc(var(--font-size-large) * 0.6);
 
     --line-height-default: 1.5;
     --line-height-heading: 1.25;
@@ -83,15 +82,16 @@
         --color-card-background: var(--color-primary-1000);
         --color-progress-background: var(--color-primary-900);
         --color-header: var(--color-primary-900);
+        --color-card-header: var(--color-primary-800);
         --color-border: var(--color-primary-900);
         --color-primary: var(--color-primary-500);
 
         --color-text: var(--color-primary-200);
         --color-text-muted: var(--color-primary-300);
 
-        --color-button: var(--color-primary-1000);
-        --color-button-hover: var(--color-primary-900);
-        --color-button-active: var(--color-primary-800);
+        --color-button: var(--color-primary-900);
+        --color-button-hover: var(--color-primary-800);
+        --color-button-active: var(--color-primary-700);
 
         --color-nav-hover: var(--color-primary-800);
         --color-nav-active: var(--color-primary-1000);
