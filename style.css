@@ -443,13 +443,6 @@ tbody tr:last-child td {
 }
 
 @media (min-width: 1280px){
-    main {
-        grid-area: main;
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-default);
-        margin: var(--margin-default);
-        padding: var(--padding-large);
-    }
     
     body > header summary {
         display: none;
@@ -475,6 +468,14 @@ tbody tr:last-child td {
         transform: none;
         transition: none;
         z-index: auto;
+    }
+    
+    main {
+        grid-area: main;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-default);
+        margin: var(--margin-default);
+        padding: var(--padding-large);
     }
 
     /* ============================== CLASSES ============================== */
