@@ -41,11 +41,12 @@ main {
 }
 
 aside {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-aside);
-    margin: var(--margin-aside);
-    padding: var(--padding-large);
     grid-area: sidebar;
+    border: 1px solid var(--color-border);
+    border-right: none;
+    border-left: none;
+    padding: var(--padding-large);
+    margin-top: 0;
 }
 
 aside > ul {
@@ -471,11 +472,32 @@ tbody tr:last-child td {
     }
     
     main {
-        grid-area: main;
         border: 1px solid var(--color-border);
         border-radius: var(--radius-default);
         margin: var(--margin-default);
         padding: var(--padding-large);
+    }
+
+    aside {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-aside);
+        border-left: none;
+        margin: var(--margin-aside);
+        padding: var(--padding-large);
+    }
+
+    aside > ul {
+        font-size: var(--font-size-medium);
+        list-style: none;
+        padding: var(--padding-default);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: var(--gap-default);
+        color: var(--color-text);
+    }
+    footer {
+        border-top: 1px solid var(--color-border);
     }
 
     /* ============================== CLASSES ============================== */
