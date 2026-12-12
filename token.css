@@ -75,6 +75,8 @@
 
     --line-height-default: 1.5;
     --line-height-heading: 1.25;
+
+    --max-text-width: 65ch;
 }
 
 :root:has(#theme-toggle:checked) {

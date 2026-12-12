@@ -421,7 +421,7 @@ tbody tr:last-child td {
 }
 
 .about p, main > p {
-    max-width: 65ch;
+    max-width: var(--max-text-width);
 }
 
 .table-container {
