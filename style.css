@@ -200,16 +200,6 @@ fieldset > button {
     transition: background-color 0.2s ease;
 }
 
-/* INPUT IN FORM */
-input:not([type="file"]):hover {
-    border: 1px solid var(--color-primary);
-}
-
-input:not([type="file"]):focus {
-    border: 1px solid var(--color-button-hover);
-}
-
-
 /* INPUT IMAGE IN FORM */
 input[type="file"] {
     padding: 0
@@ -410,6 +400,15 @@ tbody tr:last-child td {
     box-shadow: none;
     appearance: none;
     transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* INPUT IN FORM */
+.form-group > input:not([type="file"]):hover{
+    border-color: var(--color-primary);
+}
+
+.form-group > input:not([type="file"]):active {
+    border-color: var(--color-button-active);
 }
 
 .form-group > input:invalid{
