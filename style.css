@@ -381,7 +381,7 @@ tbody tr:last-child td {
     gap: var(--gap-small);
 }
 
-.form-group > input {
+.form-group > input:not([type="file"]) {
     border-radius: var(--radius-medium);
     height: var(--height-input);
     width: 100%;
@@ -391,7 +391,7 @@ tbody tr:last-child td {
 }
 
 .form-group > input:not([type="file"]) {
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-input-border);
     border-radius: var(--radius-large);
     padding: var(--padding-default);
     background-color: var(--color-background);
@@ -404,11 +404,11 @@ tbody tr:last-child td {
 
 /* INPUT IN FORM */
 .form-group > input:not([type="file"]):hover{
-    border-color: var(--color-primary);
+    border-color: var(--color-input-border-hover);
 }
 
 .form-group > input:not([type="file"]):active {
-    border-color: var(--color-button-active);
+    border-color: var(--color-input-border-active);
 }
 
 .form-group > input:invalid{

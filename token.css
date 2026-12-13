@@ -21,15 +21,19 @@
     --color-progress-background: light-dark(var(--color-primary-200), var(--color-primary-700));
     --color-header: light-dark(var(--color-primary-300), var(--color-primary-900));
     --color-card-header: light-dark(var(--color-primary-300), var(--color-primary-900));
-    --color-border: light-dark(var(--color-primary-400), var(--color-primary-700));
+    --color-border: light-dark(var(--color-primary-400), var(--color-primary-800));
     --color-primary: light-dark(var(--color-primary-600), var(--color-primary-500));
 
     --color-text: light-dark(var(--color-primary-1000), var(--color-primary-200));
     --color-text-muted: light-dark(var(--color-primary-800), var(--color-primary-300));
     
     --color-button: light-dark(var(--color-primary-200), var(--color-primary-900));
-    --color-button-hover: light-dark(var(--color-primary-300), var(--color-primary-700));
-    --color-button-active: light-dark(var(--color-primary-400), var(--color-primary-600));
+    --color-button-hover: light-dark(var(--color-primary-300), var(--color-primary-800));
+    --color-button-active: light-dark(var(--color-primary-400), var(--color-primary-700));
+
+    --color-input-border: light-dark(var(--color-primary-600), var(--color-primary-700));
+    --color-input-border-hover: light-dark(var(--color-primary-800), var(--color-primary-500));
+    --color-input-border-active: light-dark(var(--color-primary-900), var(--color-primary-400));
 
     --color-nav-hover: light-dark(var(--color-primary-400), var(--color-primary-800));
     --color-nav-active: light-dark(var(--color-primary-800), var(--color-primary-1000));
