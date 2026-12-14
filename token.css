@@ -65,6 +65,7 @@
     --width-nav: clamp(7.5rem, 5rem + 10vw, 15rem);
     --width-form-button: clamp(5rem, 7rem, 9rem);
 
+
     --height-subject: 10.5rem;
     --height-input: clamp(1.75rem, 1.63rem + 0.51vw, 2.25rem);
 
@@ -81,6 +82,14 @@
     --line-height-heading: 1.25;
 
     --max-text-width: 65ch;
+
+    --width-switch-box: 2.5rem;
+    --height-switch-box: 1.25rem;
+
+    --width-height-switch: 1rem;
+
+    --switch-padding: calc(calc(var(--height-switch-box) - var(--width-height-switch)) / 2);
+    --switch-transform: calc(calc(var(--width-switch-box) - var(--width-height-switch)) - calc(var(--height-switch-box) - var(--width-height-switch)));
 }
 
 :root:has(#theme-toggle:checked) {
