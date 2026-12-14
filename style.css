@@ -274,6 +274,17 @@ tbody tr:last-child td {
 .logo img {
     height: var(--summary-size);
     width: auto;
+}
+
+.logo-dark {
+    display: none;
+}
+
+:root[data-theme="dark"] .logo-light {
+    display: none;
+}
+
+:root[data-theme="dark"] .logo-dark {
     display: block;
 }
 
