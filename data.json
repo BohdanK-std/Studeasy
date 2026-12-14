@@ -3,6 +3,7 @@
         "id": 1,
         "title": "Веб-програмування",
         "kind": "Обов'язкова",
+        "hue": 220,
         "tasks": [
             { "id": 1, "title": "Практична 1", "category": "Практична", "deadline": "2026-12-09", "done": true },
             { "id": 2, "title": "Практична 2", "category": "Практична", "deadline": "2026-12-16", "done": false},
@@ -13,6 +14,7 @@
         "id": 2,
         "title": "Менеджмент у ІТ",
         "kind": "Вибіркова",
+        "hue": 20,
         "tasks": [
             { "id": 1, "title": "Курс 5-й модуль", "category": "Курс", "deadline": "2026-12-15", "done": true },
             { "id": 2, "title": "Робочий зошит 5-й розділ", "category": "Робочий зошит", "deadline": "2026-12-20", "done": false },
@@ -23,6 +25,7 @@
         "id": 3,
         "title": "Криптотрейдинг",
         "kind": "Вибіркова",
+        "hue": 125,
         "tasks": [
             { "id": 1, "title": "Практична 1", "category": "Практична", "deadline": "2026-12-09", "done": true },
             { "id": 2, "title": "Практична 2", "category": "Практична", "deadline": "2026-12-16", "done": false},
@@ -33,6 +36,7 @@
         "id": 4,
         "title": "Алгоритми та структури даних",
         "kind": "Обов'язкова",
+        "hue": 180,
         "tasks": [
             { "id": 1, "title": "Практична 1", "category": "Практична", "deadline": "2026-12-09", "done": true },
             { "id": 2, "title": "Практична 2", "category": "Практична", "deadline": "2026-12-16", "done": false},
@@ -41,8 +45,9 @@
     },
     {
         "id": 5,
-        "title": "Менеджмент у ІТ",
+        "title": "Маркетинг у ІТ",
         "kind": "Вибіркова",
+        "hue": 1,
         "tasks": [
             { "id": 1, "title": "Практична 1", "category": "Практична", "deadline": "2026-12-09", "done": true },
             { "id": 2, "title": "Практична 2", "category": "Практична", "deadline": "2026-12-16", "done": false},
@@ -53,6 +58,7 @@
         "id":6,
         "title": "Кар'єрні навички",
         "kind": "Вибіркова",
+        "hue": 50,
         "tasks": [
             { "id": 1, "title": "Практична 1", "category": "Практична", "deadline": "2026-12-09", "done": true },
             { "id": 2, "title": "Практична 2", "category": "Практична", "deadline": "2026-12-16", "done": false},
