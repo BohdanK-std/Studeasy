@@ -46,6 +46,10 @@ async function loadData() {
 function createSubjectCard(subject) {
     const card = document.createElement("article");
     card.className = "subject";
+    if (subject.hue !== undefined) {
+        card.style.setProperty("--subject-hue", subject.hue);
+        card.classList.add("has-color");
+    }
 
     const header = document.createElement("header")
 
@@ -54,27 +58,37 @@ function createSubjectCard(subject) {
 
     const countOfTasks = document.createElement("p")
     const countNotDone = subject.tasks.filter(task => !task.done).length;
-    countOfTasks.textContent = ("Кількість завдань: " + countNotDone);
-
     const progress = document.createElement("progress");
     const totalTasks = subject.tasks.length;
+    countOfTasks.textContent = ("Кількість завдань: " + countNotDone + " з " + totalTasks);
     progress.value = totalTasks - countNotDone;
     progress.max = totalTasks;
 
     const tasksInCard = document.createElement("ul");
     for (const task of subject.tasks) {
-        task = document.createElement("li");
+        const item = document.createElement("li");
         const label = document.createElement("label");
         const input = document.createElement("input");
+
+        label.textContent = task.title;
+        input.id = "task-" + subject.id + "-" + task.id;
+        input.type = "checkbox";
+        input.checked = task.done;
+        label.htmlFor = input.id;
+
+        item.append(label, input);
+        tasksInCard.append(item);
     }
 
-    card.append(header, progress);
+    card.append(header, progress, tasksInCard);
     header.append(title, countOfTasks);
 
     return card;
 }
 
-loadData();
+if (document.querySelector("#subjects")) {
+    loadData();
+}
 
 
 
