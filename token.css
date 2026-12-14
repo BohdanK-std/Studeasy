@@ -1,5 +1,5 @@
 :root{
-    color-scheme: light-dark;
+    color-scheme: light dark;
 
     --color-primary-100: hsl(0, 0%, 97%);
     --color-primary-200: hsl(0, 0%, 92%);
