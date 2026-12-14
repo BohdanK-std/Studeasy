@@ -123,6 +123,7 @@ details nav {
     height: 100vh;
     width: var(--width-nav);
     background-color: var(--color-background);
+    border-left: 1px solid var(--color-border);
     padding: var(--padding-default);
     z-index: 1;
     transform: translateX(100%);
@@ -507,6 +508,10 @@ tbody tr:last-child td {
         transform: none;
         transition: none;
         z-index: auto;
+    }
+
+    details nav{
+        border: none;
     }
     
     main {

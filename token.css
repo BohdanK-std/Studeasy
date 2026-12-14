@@ -1,16 +1,16 @@
 :root{
-    color-scheme: dark;
+    color-scheme: light-dark;
 
-    --color-primary-100: #f7f7f7;
-    --color-primary-200: #ebebeb;
-    --color-primary-300: #d9d9d9;
-    --color-primary-400: #bfbfbf;
-    --color-primary-500: #a3a3a3;
-    --color-primary-600: #858585;
-    --color-primary-700: #666666;
-    --color-primary-800: #595959;
-    --color-primary-900: #333333;
-    --color-primary-1000: #1a1a1a;
+    --color-primary-100: hsl(0, 0%, 97%);
+    --color-primary-200: hsl(0, 0%, 92%);
+    --color-primary-300: hsl(0, 0%, 85%);
+    --color-primary-400: hsl(0, 0%, 75%);
+    --color-primary-500: hsl(0, 0%, 64%);
+    --color-primary-600: hsl(0, 0%, 52%);
+    --color-primary-700: hsl(0, 0%, 40%);
+    --color-primary-800: hsl(0, 0%, 35%);
+    --color-primary-900: hsl(0, 0%, 20%);
+    --color-primary-1000: hsl(0, 0%, 10%);
 
     --color-accent: hsl(210, 34%, 48%);
     --color-accent-hover: hsl(208, 36%, 40%);
@@ -23,9 +23,6 @@
     --color-card-header: light-dark(var(--color-primary-300), var(--color-primary-900));
     --color-border: light-dark(var(--color-primary-400), var(--color-primary-800));
     --color-primary: light-dark(var(--color-primary-600), var(--color-primary-500));
-
-    --color-text: light-dark(var(--color-primary-1000), var(--color-primary-200));
-    --color-text-muted: light-dark(var(--color-primary-800), var(--color-primary-300));
     
     --color-button: light-dark(var(--color-primary-200), var(--color-primary-900));
     --color-button-hover: light-dark(var(--color-primary-300), var(--color-primary-800));
@@ -36,7 +33,7 @@
     --color-input-border-active: light-dark(var(--color-primary-900), var(--color-primary-400));
 
     --color-nav-hover: light-dark(var(--color-primary-400), var(--color-primary-800));
-    --color-nav-active: light-dark(var(--color-primary-800), var(--color-primary-1000));
+    --color-nav-active: light-dark(var(--color-primary-600), var(--color-primary-1000));
 
     --color-error: hsl(0, 100%, 65%);
 
@@ -65,12 +62,16 @@
     --width-nav: clamp(7.5rem, 5rem + 10vw, 15rem);
     --width-form-button: clamp(5rem, 7rem, 9rem);
 
-
     --height-subject: 10.5rem;
     --height-input: clamp(1.75rem, 1.63rem + 0.51vw, 2.25rem);
 
     --checkbox-size: clamp(1rem, 1.19rem + 0.26vw, 1.5rem);
     --summary-size: clamp(2.5rem, 2.38rem + 0.51vw, 3rem);
+
+    /* TEXT */
+
+    --color-text: light-dark(var(--color-primary-1000), var(--color-primary-200));
+    --color-text-muted: light-dark(var(--color-primary-800), var(--color-primary-300));
 
     --font-size-super-large: calc(var(--font-size-large) * 1.25);
     --font-size-large: clamp(1.25rem, 0.88rem + 0.51vw, 1.5rem);
@@ -83,15 +84,20 @@
 
     --max-text-width: 65ch;
 
+    /* THEME SWITCH*/
+
     --width-switch-box: 2.5rem;
     --height-switch-box: 1.25rem;
-
     --width-height-switch: 1rem;
 
     --switch-padding: calc(calc(var(--height-switch-box) - var(--width-height-switch)) / 2);
     --switch-transform: calc(calc(var(--width-switch-box) - var(--width-height-switch)) - calc(var(--height-switch-box) - var(--width-height-switch)));
 }
 
-:root:has(#theme-toggle:checked) {
+:root[data-theme="light"] {
     color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
 }
