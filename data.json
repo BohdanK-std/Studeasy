@@ -62,7 +62,10 @@
         "tasks": [
             { "id": 1, "title": "Практична 1", "category": "Практична", "deadline": "2026-12-09", "done": true },
             { "id": 2, "title": "Практична 2", "category": "Практична", "deadline": "2026-12-16", "done": false},
-            { "id": 3, "title": "Тест 1", "category": "Тест", "deadline": "2026-10-12", "done": true }
+            { "id": 3, "title": "Тест 1", "category": "Тест", "deadline": "2026-10-12", "done": true },
+            { "id": 4, "title": "Практична 1", "category": "Практична", "deadline": "2026-12-09", "done": false },
+            { "id": 5, "title": "Практична 2", "category": "Практична", "deadline": "2026-12-16", "done": false},
+            { "id": 6, "title": "Тест 1", "category": "Тест", "deadline": "2026-10-12", "done": false }
         ]
     }
 ]

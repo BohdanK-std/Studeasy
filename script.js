@@ -65,9 +65,18 @@ function createSubjectCard(subject) {
     progress.max = totalTasks;
 
     const tasksInCard = document.createElement("ul");
+    let count = 0;
     for (const task of subject.tasks) {
+        if (count >= 3) {
+            break;
+        }
+
         const item = document.createElement("li");
         const label = document.createElement("label");
+        const daysLeft = getDaysLeft(task.deadline);
+
+        const deadline = document.createElement("p");
+        deadline.textContent = formatDeadline(daysLeft);
         const input = document.createElement("input");
 
         label.textContent = task.title;
@@ -76,8 +85,9 @@ function createSubjectCard(subject) {
         input.checked = task.done;
         label.htmlFor = input.id;
 
-        item.append(label, input);
+        item.append(label, deadline, input);
         tasksInCard.append(item);
+        count++;
     }
 
     card.append(header, progress, tasksInCard);
@@ -86,9 +96,30 @@ function createSubjectCard(subject) {
     return card;
 }
 
+function getDaysLeft(deadline) {
+    const deadlineDate = new Date(deadline);
+    const today = new Date();
+    const difference = deadlineDate - today;
+    return Math.ceil(difference / (1000 * 60 * 60 * 24))
+}
+
+function formatDeadline(daysLeft) {
+    if (daysLeft < 0) {
+        return "Просрочено";
+    }
+    else if (daysLeft === 0) {
+        return "Сьогодні"
+    }
+    else {
+        return "через " + daysLeft + " дн.";
+    }
+}
+
 if (document.querySelector("#subjects")) {
     loadData();
 }
+
+console.log(getDaysLeft("2026-12-01"));
 
 
 
