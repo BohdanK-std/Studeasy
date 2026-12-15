@@ -37,6 +37,9 @@
 
     --color-error: hsl(0, 100%, 65%);
 
+    --deadline-red: hsl(0, 100%, 65%);
+    --deadline-orange: hsl(27, 100%, 65%);
+
     --padding-large: clamp(0.75rem, 0.50rem + 1vw, 1.5rem);
     --padding-medium: calc(var(--padding-large) * 0.75);
     --padding-default: calc(var(--padding-large) * 0.5);
@@ -83,6 +86,7 @@
     --line-height-heading: 1.25;
 
     --max-text-width: 65ch;
+    --max-task-width: 15ch;
 
     /* THEME SWITCH*/
 

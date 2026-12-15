@@ -73,10 +73,17 @@ function createSubjectCard(subject) {
 
         const item = document.createElement("li");
         const label = document.createElement("label");
-        const daysLeft = getDaysLeft(task.deadline);
 
         const deadline = document.createElement("p");
-        deadline.textContent = formatDeadline(daysLeft);
+        const daysLeft = getDaysLeft(task.deadline);
+        deadline.textContent = getDay(task.deadline);
+        if (daysLeft < 0) {
+            deadline.classList.add("overdue");
+        }
+        else if (daysLeft === 0) {
+            deadline.classList.add("today");
+        }
+
         const input = document.createElement("input");
 
         label.textContent = task.title;
@@ -96,6 +103,15 @@ function createSubjectCard(subject) {
     return card;
 }
 
+function getDay(deadline) {
+    const date = new Date(deadline);
+    /* ДОРОБИТИ ПОТІМ
+    const day = date.toLocaleDateString("uk-UA", { weekday: "short" });
+    return day.charAt(0).toUpperCase() + day.slice(1);
+    */
+    return date.toLocaleDateString("uk-UA", { day: "numeric", month: "short" }); 
+}
+
 function getDaysLeft(deadline) {
     const deadlineDate = new Date(deadline);
     const today = new Date();
@@ -103,23 +119,9 @@ function getDaysLeft(deadline) {
     return Math.ceil(difference / (1000 * 60 * 60 * 24))
 }
 
-function formatDeadline(daysLeft) {
-    if (daysLeft < 0) {
-        return "Просрочено";
-    }
-    else if (daysLeft === 0) {
-        return "Сьогодні"
-    }
-    else {
-        return "через " + daysLeft + " дн.";
-    }
-}
-
 if (document.querySelector("#subjects")) {
     loadData();
 }
-
-console.log(getDaysLeft("2026-12-01"));
 
 
 
