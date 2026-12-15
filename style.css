@@ -180,7 +180,7 @@ nav > a:hover {
 
 nav > a[aria-current="page"] {
     background-color: var(--color-button-active);
-    color: var(--color-accent-light);
+    color: var(--color-text-muted);
 }
 
 /* FORM */
