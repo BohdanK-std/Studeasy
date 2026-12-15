@@ -11,6 +11,9 @@ if (savedTheme !== null) {
     theme = "light";
 }
 
+let allSubjects = [];
+let allTasks = [];
+
 document.documentElement.dataset.theme = theme;
 themeToggle.checked = (theme === "dark");
 
@@ -25,12 +28,13 @@ themeToggle.addEventListener("change", () => {
 })
 
 const status = document.querySelector("#status");
+const containerSubjects = document.querySelector("#subjects");
+const containerTasks = document.querySelector("#taskList");
+const addButton = containerSubjects.querySelector("button");
 
 async function loadData() {
-    const container = document.querySelector("#subjects");
-    const addButton = container.querySelector("button");
     addButton.hidden = true;
-    
+
     status.textContent = "Завантаження...";
 
     try {
@@ -39,10 +43,21 @@ async function loadData() {
             throw new Error("Помилка HTTP: " + response.status);
         }
         const data = await response.json();
+        allSubjects = data;
 
-        for (const subject of data) {
-            container.insertBefore(createSubjectCard(subject), addButton)
-        }
+        allTasks = data.flatMap(subject =>
+            subject.tasks.map(task => ({
+                ...task,
+                subjectId: subject.id,
+                subjectTitle: subject.title,
+                hue: subject.hue
+            }))
+        );
+
+        allTasks.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+
+        render();
+
         status.textContent = "";
         addButton.hidden = false;
     }
@@ -112,13 +127,46 @@ function createSubjectCard(subject) {
     return card;
 }
 
+function createTaskItem(task) {
+    const item = document.createElement("article");
+    item.className = "task";
+    if (task.hue !== undefined) {
+        item.style.setProperty("--subject-hue", task.hue);
+        item.classList.add("has-color");
+    }
+
+    const header = document.createElement("header");
+    const label = document.createElement("label");
+    const deadline = document.createElement("p");
+    const input = document.createElement("input");
+
+    label.textContent = task.title;
+    input.id = "task-" + task.subjectId + "-" + task.id;
+    input.type = "checkbox";
+    input.checked = task.done;
+    label.htmlFor = input.id;
+
+    const daysLeft = getDaysLeft(task.deadline);
+    deadline.textContent = getDay(task.deadline);
+    if (daysLeft < 0) {
+        deadline.classList.add("overdue");
+    }
+    else if (daysLeft === 0) {
+        deadline.classList.add("today");
+    }
+
+    item.append(header, label, deadline, input);
+
+    return item;
+}
+
 function getDay(deadline) {
     const date = new Date(deadline);
     /* ДОРОБИТИ ПОТІМ
     const day = date.toLocaleDateString("uk-UA", { weekday: "short" });
     return day.charAt(0).toUpperCase() + day.slice(1);
     */
-    return date.toLocaleDateString("uk-UA", { day: "numeric", month: "short" }); 
+    return date.toLocaleDateString("uk-UA", { day: "numeric", month: "short" });
 }
 
 function getDaysLeft(deadline) {
@@ -126,6 +174,21 @@ function getDaysLeft(deadline) {
     const today = new Date();
     const difference = deadlineDate - today;
     return Math.ceil(difference / (1000 * 60 * 60 * 24))
+}
+
+function render() {
+    containerTasks.replaceChildren()
+    for (const subject of containerSubjects.querySelectorAll(".subject")) {
+        subject.remove();
+    }
+
+    for (const task of allTasks) {
+        containerTasks.append(createTaskItem(task));
+    }
+
+    for (const subject of allSubjects) {
+        containerSubjects.insertBefore(createSubjectCard(subject), addButton);
+    }
 }
 
 if (document.querySelector("#subjects")) {
