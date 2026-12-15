@@ -24,22 +24,31 @@ themeToggle.addEventListener("change", () => {
     }
 })
 
+const status = document.querySelector("#status");
+
 async function loadData() {
+    const container = document.querySelector("#subjects");
+    const addButton = container.querySelector("button");
+    addButton.hidden = true;
+    
+    status.textContent = "Завантаження...";
+
     try {
         const response = await fetch("data.json");
         if (!response.ok) {
             throw new Error("Помилка HTTP: " + response.status);
         }
         const data = await response.json();
-        const container = document.querySelector("#subjects");
-        const addButton = container.querySelector("button");
 
         for (const subject of data) {
             container.insertBefore(createSubjectCard(subject), addButton)
         }
+        status.textContent = "";
+        addButton.hidden = false;
     }
     catch (error) {
-        console.error("Не вдалося завантажити дані: ", error);
+        console.error(error);
+        status.textContent = "Не вдалося завантажити дані!";
     }
 }
 

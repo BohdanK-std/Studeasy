@@ -288,6 +288,14 @@ tbody tr:last-child td {
     display: block;
 }
 
+#status {
+    font-size: var(--font-size-large);
+}
+
+#status:empty {
+    display: none;
+}
+
 .subjects {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-default);
