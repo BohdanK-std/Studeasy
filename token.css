@@ -65,8 +65,15 @@
     --width-nav: clamp(7.5rem, 5rem + 10vw, 15rem);
     --width-form-button: clamp(5rem, 7rem, 9rem);
 
-    --height-subject: 10.5rem;
+    --height-subject: calc(
+        4 * var(--list-row-height)
+        + 2 * var(--gap-default)
+        + 4 * var(--padding-default)
+        + 6 * var(--padding-small)
+        + var(--card-header-height)
+    );
     --height-input: clamp(1.75rem, 1.63rem + 0.51vw, 2.25rem);
+    --height-progress: clamp(0.3rem, 0.20rem + 0.2vw, 0.75rem);
 
     --checkbox-size: clamp(1rem, 1.19rem + 0.26vw, 1.5rem);
     --summary-size: clamp(2.5rem, 2.38rem + 0.51vw, 3rem);
@@ -89,6 +96,7 @@
     --max-task-width: 15ch;
 
     --list-row-height: calc(var(--font-size-default) * var(--line-height-default));
+    --card-header-height: calc(var(--font-size-default) * var(--line-height-heading) + var(--list-row-height));
 
     /* THEME SWITCH*/
 
