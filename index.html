@@ -16,7 +16,7 @@
                 <img class="logo-light" src="logo-light.svg" alt="Studeasy" width="170" height="72">
                 <img class="logo-dark" src="logo-dark.svg" alt="" width="170" height="72">
             </a>
-            <details>
+            <details class="navigation">
                 <summary></summary>
                 <nav>
                     <a href="index.html" aria-current="page">Головна</a>
@@ -31,18 +31,27 @@
         <main>
             <h1>Головна</h1>
             <h2>Предмети</h2>
-            <div class="filters">
-                <label for="kind-filter">Тип предмету:</label>
-                <select id="kind-filter">
-                    <option value="all">Усі</option>
-                </select>
-                <label for="category-filter">Категорія завдання:</label>
-                <select id="category-filter">
-                    <option value="all">Усі</option>
-                </select>
-                <label for="search">Пошук:</label>
-                <input type="search" id="search" placeholder="Назва предмету або завдання">
-            </div>
+            <details class="filters">
+                <summary>Фільтри</summary>
+                <div class="filters-panel">
+                    <div class="filter-field">
+                        <label for="kind-filter">Тип предмету:</label>
+                        <select id="kind-filter">
+                            <option value="all">Усі</option>
+                        </select>
+                    </div>
+                    <div class="filter-field">
+                        <label for="category-filter">Категорія завдання:</label>
+                        <select id="category-filter">
+                            <option value="all">Усі</option>
+                        </select>
+                    </div>
+                    <div class="filter-field filter-search">
+                        <label for="search">Пошук:</label>
+                        <input type="search" id="search" placeholder="">
+                    </div>
+                </div>
+            </details>
             <section class="subjects" id="subjects">
                 <button>Додати предмет</button>
                 <p id="status" role="status"></p>
