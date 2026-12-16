@@ -11,9 +11,6 @@ if (savedTheme !== null) {
     theme = "light";
 }
 
-let allSubjects = [];
-let allTasks = [];
-
 document.documentElement.dataset.theme = theme;
 themeToggle.checked = (theme === "dark");
 
@@ -27,10 +24,16 @@ themeToggle.addEventListener("change", () => {
     }
 })
 
+let allSubjects = [];
+let allTasks = [];
+
 const status = document.querySelector("#status");
 const containerSubjects = document.querySelector("#subjects");
 const containerTasks = document.querySelector("#taskList");
 const addButton = containerSubjects.querySelector("button");
+const kindFilters = document.querySelector("#kind-filter");
+const categoryFilters = document.querySelector("#category-filter");
+const search = document.querySelector("#search");
 
 async function loadData() {
     addButton.hidden = true;
@@ -50,12 +53,14 @@ async function loadData() {
                 ...task,
                 subjectId: subject.id,
                 subjectTitle: subject.title,
+                subjectKind: subject.kind,
                 hue: subject.hue
             }))
         );
 
         allTasks.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
 
+        addFilterOptions();
         render();
 
         status.textContent = "";
@@ -75,8 +80,7 @@ function createSubjectCard(subject) {
         card.classList.add("has-color");
     }
 
-    const header = document.createElement("header")
-
+    const header = document.createElement("header");
     const title = document.createElement("h3");
     title.textContent = subject.title;
 
@@ -89,12 +93,13 @@ function createSubjectCard(subject) {
     progress.max = totalTasks;
 
     const tasksInCard = document.createElement("ul");
-    let count = 0;
-    for (const task of subject.tasks) {
-        if (count >= 3) {
-            break;
-        }
 
+    const urgentTasks = subject.tasks
+    .filter(task => !task.done)
+    .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))
+    .slice(0, 3);
+
+    for (const task of urgentTasks) {
         const item = document.createElement("li");
         const label = document.createElement("label");
 
@@ -118,7 +123,6 @@ function createSubjectCard(subject) {
 
         item.append(label, deadline, input);
         tasksInCard.append(item);
-        count++;
     }
 
     card.append(header, progress, tasksInCard);
@@ -177,23 +181,60 @@ function getDaysLeft(deadline) {
 }
 
 function render() {
+    const visibleTasks = allTasks.filter(task => matches(task));
     containerTasks.replaceChildren()
+
+    const visibleSubjectIds = new Set(visibleTasks.map(task => task.subjectId));
+    const visibleSubjects = allSubjects.filter(subject => visibleSubjectIds.has(subject.id));
+    
     for (const subject of containerSubjects.querySelectorAll(".subject")) {
         subject.remove();
     }
 
-    for (const task of allTasks) {
+    for (const task of visibleTasks) {
         containerTasks.append(createTaskItem(task));
     }
 
-    for (const subject of allSubjects) {
+    for (const subject of visibleSubjects) {
         containerSubjects.insertBefore(createSubjectCard(subject), addButton);
     }
+}
+
+function addFilterOptions() {
+    const kinds = [...new Set(allSubjects.map(subject => subject.kind))];
+    const categories = [...new Set(allTasks.map(task => task.category))];
+    for (const kind of kinds) {
+        const option = document.createElement("option");
+        option.value = kind;
+        option.textContent = kind;
+        kindFilters.append(option);
+    }
+    for (const category of categories) {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        categoryFilters.append(option);
+    }
+}
+
+function matches(task) {
+    if (task.done) {
+        return false;
+    }
+    const query = search.value.trim().toLowerCase();
+    const kindOk = kindFilters.value === "all" || task.subjectKind === kindFilters.value;
+    const categoryOk = categoryFilters.value === "all" || task.category === categoryFilters.value;
+    const textOk = task.title.toLowerCase().includes(query) || task.subjectTitle.toLowerCase().includes(query);
+    return kindOk && categoryOk && textOk;
 }
 
 if (document.querySelector("#subjects")) {
     loadData();
 }
+
+kindFilters.addEventListener("change", render);
+categoryFilters.addEventListener("change", render);
+search.addEventListener("input", render);
 
 
 

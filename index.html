@@ -32,26 +32,22 @@
             <h1>Головна</h1>
             <h2>Предмети</h2>
             <div class="filters">
-                <label for="category-filter">Категорія:</label>
+                <label for="kind-filter">Тип предмету:</label>
+                <select id="kind-filter">
+                    <option value="all">Усі</option>
+                </select>
+                <label for="category-filter">Категорія завдання:</label>
                 <select id="category-filter">
                     <option value="all">Усі</option>
                 </select>
                 <label for="search">Пошук:</label>
-                <input type="search" id="search" placeholder="Назва предмету">
+                <input type="search" id="search" placeholder="Назва предмету або завдання">
             </div>
             <section class="subjects" id="subjects">
                 <button>Додати предмет</button>
                 <p id="status" role="status"></p>
             </section>
             <h2>Усі завдання</h2>
-            <div class="filters">
-                <label for="category-filter">Категорія:</label>
-                <select id="category-filter">
-                    <option value="all">Усі</option>
-                </select>
-                <label for="search">Пошук:</label>
-                <input type="search" id="search" placeholder="Назва завдання">
-            </div>
             <section class="taskList" id="taskList">
             </section>
         </main>
