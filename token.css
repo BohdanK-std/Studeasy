@@ -88,6 +88,8 @@
     --max-text-width: 65ch;
     --max-task-width: 15ch;
 
+    --list-row-height: calc(var(--font-size-default) * var(--line-height-default));
+
     /* THEME SWITCH*/
 
     --width-switch-box: 2.5rem;

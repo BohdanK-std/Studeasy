@@ -300,7 +300,7 @@ tbody tr:last-child td {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-default);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
     padding: var(--padding-large);
     gap: var(--gap-large);
 }
@@ -332,6 +332,7 @@ tbody tr:last-child td {
     min-height: var(--height-subject);
     overflow: hidden;
     transition: transform 0.2s ease;
+    max-width: 30rem;
 }
 
 .subject:hover {
@@ -382,6 +383,7 @@ tbody tr:last-child td {
     flex-direction: column;
     justify-content: flex-start;
     gap: var(--gap-default);
+    min-height: calc(4 * var(--list-row-height) + 2 * var(--gap-default) + 2 * var(--padding-default) + 3 * var(--padding-small));
 }
 
 .subject li {
@@ -456,6 +458,7 @@ p.today {
 
 .task label {
     margin-right: auto;
+    cursor: pointer;
 }
 
 .task input {
