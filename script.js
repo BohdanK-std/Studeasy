@@ -5,9 +5,11 @@ const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 let theme;
 if (savedTheme !== null) {
     theme = savedTheme;
-} else if (systemDark) {
+}
+else if (systemDark) {
     theme = "dark";
-} else {
+}
+else {
     theme = "light";
 }
 
@@ -18,7 +20,8 @@ themeToggle.addEventListener("change", () => {
     if (themeToggle.checked) {
         document.documentElement.dataset.theme = "dark";
         localStorage.setItem("theme", "dark");
-    } else {
+    }
+    else {
         document.documentElement.dataset.theme = "light";
         localStorage.setItem("theme", "light");
     }
@@ -30,7 +33,7 @@ let allTasks = [];
 const status = document.querySelector("#status");
 const containerSubjects = document.querySelector("#subjects");
 const containerTasks = document.querySelector("#taskList");
-const addButton = containerSubjects.querySelector("button");
+const addButton = containerSubjects ? containerSubjects.querySelector("button") : null;
 const kindFilters = document.querySelector("#kind-filter");
 const categoryFilters = document.querySelector("#category-filter");
 const search = document.querySelector("#search");
@@ -75,6 +78,8 @@ async function loadData() {
 function createSubjectCard(subject) {
     const card = document.createElement("article");
     card.className = "subject";
+    card.dataset.subjectId = subject.id;
+
     if (subject.hue !== undefined) {
         card.style.setProperty("--subject-hue", subject.hue);
         card.classList.add("has-color");
@@ -94,39 +99,49 @@ function createSubjectCard(subject) {
 
     const tasksInCard = document.createElement("ul");
 
-    const urgentTasks = subject.tasks
-    .filter(task => !task.done)
-    .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))
-    .slice(0, 3);
-
-    for (const task of urgentTasks) {
-        const item = document.createElement("li");
-        const label = document.createElement("label");
-
-        const deadline = document.createElement("p");
-        const daysLeft = getDaysLeft(task.deadline);
-        deadline.textContent = getDay(task.deadline);
-        if (daysLeft < 0) {
-            deadline.classList.add("overdue");
-        }
-        else if (daysLeft === 0) {
-            deadline.classList.add("today");
-        }
-
-        const input = document.createElement("input");
-
-        label.textContent = task.title;
-        input.id = "task-" + subject.id + "-" + task.id;
-        input.type = "checkbox";
-        input.checked = task.done;
-        label.htmlFor = input.id;
-
-        item.append(label, deadline, input);
-        tasksInCard.append(item);
-    }
-
-    card.append(header, progress, tasksInCard);
+    card.append(header, progress);
     header.append(title, countOfTasks);
+
+    const urgentTasks = subject.tasks
+        .filter(task => !task.done)
+        .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))
+        .slice(0, 3);
+
+    if (urgentTasks.length === 0) {
+        const doneMessage = document.createElement("p");
+        doneMessage.className = "done-message"
+        doneMessage.textContent = "Усі завдання виконано";
+        card.append(doneMessage);
+    }
+    else {
+        for (const task of urgentTasks) {
+            const item = document.createElement("li");
+            const label = document.createElement("label");
+
+            const deadline = document.createElement("p");
+            const daysLeft = getDaysLeft(task.deadline);
+            deadline.textContent = getDay(task.deadline);
+            if (daysLeft < 0) {
+                deadline.classList.add("overdue");
+            }
+            else if (daysLeft === 0) {
+                deadline.classList.add("today");
+            }
+
+            const input = document.createElement("input");
+
+            label.textContent = task.title;
+            input.id = "task-" + subject.id + "-" + task.id;
+            input.type = "checkbox";
+            input.checked = task.done;
+            input.dataset.taskId = task.id;
+            label.htmlFor = input.id;
+
+            item.append(label, deadline, input);
+            tasksInCard.append(item);
+        }
+        card.append(tasksInCard)
+    }
 
     return card;
 }
@@ -134,6 +149,9 @@ function createSubjectCard(subject) {
 function createTaskItem(task) {
     const item = document.createElement("article");
     item.className = "task";
+    item.dataset.subjectId = task.subjectId;
+    item.dataset.taskId = task.id;
+
     if (task.hue !== undefined) {
         item.style.setProperty("--subject-hue", task.hue);
         item.classList.add("has-color");
@@ -148,6 +166,7 @@ function createTaskItem(task) {
     input.id = "task-" + task.subjectId + "-" + task.id;
     input.type = "checkbox";
     input.checked = task.done;
+    input.dataset.taskId = task.id;
     label.htmlFor = input.id;
 
     const daysLeft = getDaysLeft(task.deadline);
@@ -181,23 +200,37 @@ function getDaysLeft(deadline) {
 }
 
 function render() {
-    const visibleTasks = allTasks.filter(task => matches(task));
     containerTasks.replaceChildren()
-
-    const visibleSubjectIds = new Set(visibleTasks.map(task => task.subjectId));
-    const visibleSubjects = allSubjects.filter(subject => visibleSubjectIds.has(subject.id));
-    
     for (const subject of containerSubjects.querySelectorAll(".subject")) {
         subject.remove();
     }
 
-    for (const task of visibleTasks) {
+    const visibleTasks = allTasks.filter(task => matches(task));
+    const visibleSubjectIds = new Set(visibleTasks.map(task => task.subjectId));
+    const visibleSubjects = allSubjects.filter(subject => visibleSubjectIds.has(subject.id));
+    const tasksToShow = visibleTasks.filter(task => !task.done);
+
+    for (const task of tasksToShow) {
         containerTasks.append(createTaskItem(task));
     }
 
     for (const subject of visibleSubjects) {
         containerSubjects.insertBefore(createSubjectCard(subject), addButton);
     }
+}
+
+function toggleTask(input, subjectId) {
+    const taskId = Number(input.dataset.taskId);
+    const subjId = Number(subjectId);
+
+    const subject = allSubjects.find(s => s.id === subjId);
+    const task = subject.tasks.find(t => t.id === taskId);
+    task.done = input.checked;
+
+    const flat = allTasks.find(t => t.subjectId === subjId && t.id === taskId);
+    flat.done = input.checked;
+
+    render();
 }
 
 function addFilterOptions() {
@@ -218,9 +251,6 @@ function addFilterOptions() {
 }
 
 function matches(task) {
-    if (task.done) {
-        return false;
-    }
     const query = search.value.trim().toLowerCase();
     const kindOk = kindFilters.value === "all" || task.subjectKind === kindFilters.value;
     const categoryOk = categoryFilters.value === "all" || task.category === categoryFilters.value;
@@ -232,9 +262,36 @@ if (document.querySelector("#subjects")) {
     loadData();
 }
 
-kindFilters.addEventListener("change", render);
-categoryFilters.addEventListener("change", render);
-search.addEventListener("input", render);
+if (search && categoryFilters && kindFilters) {
+    search.addEventListener("input", render);
+    categoryFilters.addEventListener("change", render);
+    kindFilters.addEventListener("change", render);
+}
+
+if (containerSubjects) {
+    containerSubjects.addEventListener("click", (event) => {
+        const card = event.target.closest(".subject");
+        if (!card) return;
+    });
+
+    containerSubjects.addEventListener("change", (event) => {
+        const input = event.target;
+        if (!input.matches('input[type="checkbox"]')) return;
+        const card = input.closest(".subject");
+        if (!card) return;
+        toggleTask(input, card.dataset.subjectId);
+    });
+}
+
+if (containerTasks) {
+    containerTasks.addEventListener("change", (event) => {
+        const input = event.target;
+        if (!input.matches('input[type="checkbox"]')) return;
+        const row = input.closest(".task");
+        if (!row) return;
+        toggleTask(input, row.dataset.subjectId);
+    });
+}
 
 
 
